@@ -1,7 +1,7 @@
 
 import mongoose, { Mongoose } from 'mongoose';
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/sentinel-rbac';
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://user:pass@cluster0.sqdskv0.mongodb.net/sentinel-rbac?retryWrites=true&w=majority';
 
 interface MongooseCache {
   conn: Mongoose | null;

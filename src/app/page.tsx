@@ -70,14 +70,16 @@ export default async function Home() {
               <Card key={post._id} className="flex flex-col">
                 <CardHeader>
                   <div className="relative h-48 w-full mb-4">
-                    <Image
-                      src={placeholder.imageUrl}
-                      alt={placeholder.description}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="rounded-t-lg object-cover"
-                      data-ai-hint={placeholder.imageHint}
-                    />
+                    {placeholder && (
+                        <Image
+                        src={placeholder.imageUrl}
+                        alt={placeholder.description}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="rounded-t-lg object-cover"
+                        data-ai-hint={placeholder.imageHint}
+                        />
+                    )}
                   </div>
                   <CardTitle className="font-headline">{post.title}</CardTitle>
                   <CardDescription>By {post.author.email}</CardDescription>
