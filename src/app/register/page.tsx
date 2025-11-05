@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import Link from "next/link";
 import { register, type AuthFormState } from "@/lib/actions/auth.actions";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 
 export default function RegisterPage() {
   const initialState: AuthFormState = { message: "" };
-  const [state, formAction] = useFormState(register, initialState);
+  const [state, formAction] = useActionState(register, initialState);
 
   return (
     <div className="flex items-center justify-center">

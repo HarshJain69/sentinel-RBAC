@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { updatePost, PostFormState } from "@/lib/actions/post.actions";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -12,11 +12,11 @@ import { SubmitButton } from "@/components/submit-button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import type { IPost } from "../../page";
+import type { IPost } from "@/app/page";
 
 export function EditPostForm({ post }: { post: IPost }) {
     const initialState: PostFormState = { message: "" };
-    const [state, formAction] = useFormState(updatePost, initialState);
+    const [state, formAction] = useActionState(updatePost, initialState);
 
     return (
         <div className="max-w-2xl mx-auto">

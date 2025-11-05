@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useFormState } from "react-dom";
+import { useActionState } from "react";
 import { createPost, PostFormState } from "@/lib/actions/post.actions";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -15,7 +15,7 @@ import { Button } from "@/components/ui/button";
 
 export default function NewPostPage() {
     const initialState: PostFormState = { message: "" };
-    const [state, formAction] = useFormState(createPost, initialState);
+    const [state, formAction] = useActionState(createPost, initialState);
 
     return (
         <div className="max-w-2xl mx-auto">
