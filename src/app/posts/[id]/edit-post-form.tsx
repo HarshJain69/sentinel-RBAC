@@ -12,7 +12,7 @@ import { SubmitButton } from "@/components/submit-button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import type { IPost } from "@/lib/models/post.model";
+import type { IPost } from "../../page";
 
 export function EditPostForm({ post }: { post: IPost }) {
     const initialState: PostFormState = { message: "" };

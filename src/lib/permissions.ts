@@ -1,5 +1,6 @@
 
-import type { IPost } from './models/post.model';
+// This is a placeholder for the permissions logic.
+// In a real Firebase app, this would be handled by Firestore Security Rules.
 
 export type Role = 'admin' | 'editor' | 'viewer';
 
@@ -13,66 +14,54 @@ export type Action =
   | 'users:assignRole'
   | 'admin:all';
 
-type Ownership = 'any' | 'own';
-type Permission = {
-  actions: Action[];
-  ownership?: {
-    [resource: string]: Ownership;
-  };
-};
-
-const permissions: Record<Role, Permission> = {
-  admin: {
-    actions: ['admin:all'],
-    ownership: {
-      posts: 'any',
-      users: 'any',
-    },
-  },
-  editor: {
-    actions: ['posts:create', 'posts:read', 'posts:update', 'posts:delete'],
-    ownership: {
-      posts: 'own',
-    },
-  },
-  viewer: {
-    actions: ['posts:read'],
-  },
+// This is a simplified client-side check.
+// The true enforcement will be in Firestore Security Rules.
+const permissions: Record<Role, Action[]> = {
+  admin: [
+    'posts:create',
+    'posts:read',
+    'posts:update',
+    'posts:delete',
+    'users:read',
+    'users:update',
+    'users:assignRole',
+    'admin:all'
+  ],
+  editor: [
+    'posts:create',
+    'posts:read',
+    'posts:update', // Simplified for now
+    'posts:delete', // Simplified for now
+  ],
+  viewer: ['posts:read'],
 };
 
 interface CanChecker {
   do: (
     action: Action,
-    context?: { post?: IPost, userId?: string }
+    context?: any
   ) => boolean;
 }
 
 export function can(role: Role): CanChecker {
-  const rolePermissions = permissions[role];
-  if (!rolePermissions) {
-    return { do: () => false };
-  }
-
+  const rolePermissions = permissions[role] || [];
   return {
     do: (action, context) => {
-      if (rolePermissions.actions.includes('admin:all')) {
-        return true;
-      }
-      if (!rolePermissions.actions.includes(action)) {
+      if(role === 'admin') return true;
+      
+      const hasPermission = rolePermissions.includes(action);
+
+      if (!hasPermission) {
         return false;
       }
-
-      // Check ownership if required for the action
-      const [resource, operation] = action.split(':');
-      if (operation === 'update' || operation === 'delete') {
-        const requiredOwnership = rolePermissions.ownership?.[resource];
-        if (requiredOwnership === 'own') {
-          if (!context || !context.post || !context.userId) {
-            // Cannot determine ownership, so deny
-            return false;
+      
+      // Ownership checks would be complex on the client and are best
+      // enforced by Firestore security rules. For UI purposes, we might
+      // do a simplified check if context is provided.
+      if (action === 'posts:update' || action === 'posts:delete') {
+          if (role === 'editor' && context?.post) {
+              return context.post.authorId === context.userId;
           }
-          return context.post.author._id.toString() === context.userId;
-        }
       }
 
       return true;

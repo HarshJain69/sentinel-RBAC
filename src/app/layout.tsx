@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/header';
 import AuthProvider from '@/components/auth-provider';
 import { getSession } from '@/lib/auth';
+import { FirebaseClientProvider } from '@/firebase/client-provider';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' });
@@ -39,13 +40,15 @@ export default async function RootLayout({
         )}
       >
         <AuthProvider session={session}>
-          <div className="flex min-h-full flex-col">
-            <Header />
-            <main className="flex-grow container mx-auto px-4 py-8">
-              {children}
-            </main>
-          </div>
-          <Toaster />
+         <FirebaseClientProvider>
+            <div className="flex min-h-full flex-col">
+              <Header />
+              <main className="flex-grow container mx-auto px-4 py-8">
+                {children}
+              </main>
+            </div>
+            <Toaster />
+          </FirebaseClientProvider>
         </AuthProvider>
       </body>
     </html>

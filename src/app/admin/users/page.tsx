@@ -1,6 +1,4 @@
 
-import { connectToDatabase } from "@/lib/db";
-import { User, IUser } from "@/lib/models/user.model";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
@@ -8,10 +6,20 @@ import { format } from "date-fns";
 import { RoleSelector } from "./_components/role-selector";
 import { getSession } from "@/lib/auth";
 
-async function getUsers() {
-    await connectToDatabase();
-    const users = await User.find({}).sort({ createdAt: -1 }).lean();
-    return JSON.parse(JSON.stringify(users)) as IUser[];
+interface IUser {
+  _id: string;
+  email: string;
+  role: 'admin' | 'editor' | 'viewer';
+  createdAt: string;
+}
+
+async function getUsers(): Promise<IUser[]> {
+    // To be replaced by Firestore logic
+    return [
+        { _id: 'mock-admin-id', email: 'admin@example.com', role: 'admin', createdAt: new Date().toISOString() },
+        { _id: 'mock-editor-id', email: 'editor@example.com', role: 'editor', createdAt: new Date().toISOString() },
+        { _id: 'mock-viewer-id', email: 'viewer@example.com', role: 'viewer', createdAt: new Date().toISOString() },
+    ];
 }
 
 export default async function UsersPage() {

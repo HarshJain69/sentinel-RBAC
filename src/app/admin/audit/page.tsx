@@ -1,18 +1,24 @@
 
-import { connectToDatabase } from "@/lib/db";
-import { AuditLog, IAuditLog } from "@/lib/models/audit-log.model";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
-import { User } from "@/lib/models/user.model";
 
-async function getAuditLogs() {
-    await connectToDatabase();
-    // Pre-populate actor details
-    await User.find();
-    const logs = await AuditLog.find({}).sort({ at: -1 }).limit(50).populate('actorId').lean();
-    return JSON.parse(JSON.stringify(logs)) as (Omit<IAuditLog, 'actorId'> & { actorId: { email: string, _id: string }})[];
+interface IAuditLog {
+  _id: string;
+  actorId: { email: string, _id: string };
+  action: string;
+  targetType: string;
+  targetId: string;
+  at: string;
+}
+
+async function getAuditLogs(): Promise<IAuditLog[]> {
+    // To be replaced with Firestore logic
+    return [
+        { _id: '1', at: new Date().toISOString(), actorId: { _id: 'mock-admin-id', email: 'admin@example.com'}, action: 'posts:create', targetType: 'Post', targetId: '1'},
+        { _id: '2', at: new Date().toISOString(), actorId: { _id: 'mock-editor-id', email: 'editor@example.com'}, action: 'posts:create', targetType: 'Post', targetId: '2'},
+    ];
 }
 
 export default async function AuditLogPage() {

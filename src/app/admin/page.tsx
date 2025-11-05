@@ -4,12 +4,9 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Users, ShieldCheck, History } from "lucide-react";
 import { SeedDatabaseButton } from "./_components/seed-database-button";
-import { connectToDatabase } from "@/lib/db";
-import { User } from "@/lib/models/user.model";
 
 export default async function AdminDashboardPage() {
-    await connectToDatabase();
-    const userCount = await User.countDocuments();
+    const userCount = 0; // To be replaced with Firestore logic
 
     return (
         <div className="space-y-6">

@@ -1,20 +1,22 @@
 
 import { getSession } from "@/lib/auth";
-import { connectToDatabase } from "@/lib/db";
-import { Post, IPost } from "@/lib/models/post.model";
 import { can } from "@/lib/permissions";
 import { notFound, redirect } from "next/navigation";
 import { EditPostForm } from './edit-post-form';
-import { User } from "@/lib/models/user.model";
+import type { IPost } from "../../page";
 
-async function getPost(id: string) {
-    await connectToDatabase();
-    await User.find(); // preload user model
-    const post = await Post.findById(id).populate('author').lean();
-    if (!post) {
-        return null;
+async function getPost(id: string): Promise<IPost | null> {
+    // This will be replaced with Firestore data fetching
+    if (id === '1') {
+        return { _id: '1', title: "Admin's First Post", body: "This is a post created by the admin user.", author: { _id: 'mock-admin-id', email: 'admin@example.com'}, authorId: 'mock-admin-id', status: 'published', createdAt: new Date(), updatedAt: new Date() };
     }
-    return JSON.parse(JSON.stringify(post)) as IPost;
+     if (id === '2') {
+        return { _id: '2', title: "Editor's Musings", body: "An editor's thoughts on content strategy.", author: { _id: 'mock-editor-id', email: 'editor@example.com'}, authorId: 'mock-editor-id', status: 'published', createdAt: new Date(), updatedAt: new Date() };
+    }
+    if (id === '3') {
+        return { _id: '3', title: "Editor's Draft", body: "This is a draft by the editor.", author: { _id: 'mock-editor-id', email: 'editor@example.com'}, authorId: 'mock-editor-id', status: 'draft', createdAt: new Date(), updatedAt: new Date() };
+    }
+    return null;
 }
 
 
