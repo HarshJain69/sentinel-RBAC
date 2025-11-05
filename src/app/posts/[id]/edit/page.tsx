@@ -2,7 +2,7 @@
 import { getSession } from "@/lib/auth";
 import { can } from "@/lib/permissions";
 import { notFound, redirect } from "next/navigation";
-import { EditPostForm } from './edit-post-form';
+import { EditPostForm } from "../edit-post-form";
 import type { IPost } from "../../page";
 
 async function getPost(id: string): Promise<IPost | null> {
